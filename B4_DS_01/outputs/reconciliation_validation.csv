@@ -1,0 +1,4 @@
+validation,max_difference,status
+National vs State,0.0029296875,PASS
+State vs Store,0.0009765625,PASS
+Category vs Store-category,0.0009765625,PASS

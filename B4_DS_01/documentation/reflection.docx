@@ -1,0 +1,52 @@
+# INDIVIDUAL PROJECT REFLECTION
+
+**Project Title:** DemandPulse: Hierarchical Demand Forecasting and Inventory Replenishment Optimization Platform
+
+## 1. What I Learned
+
+Through this project, I learned:
+- How to work with large-scale retail datasets.
+- Data preprocessing, exploratory data analysis and feature engineering.
+- Demand forecasting using the LightGBM model.
+- Hierarchical forecast reconciliation using the MinT method.
+- Inventory optimization, safety stock and reorder quantity calculations.
+- Building interactive dashboards using Streamlit and Plotly.
+
+## 2. What I Implemented
+
+I implemented the following components:
+- Processed and analyzed the M5 Walmart dataset.
+- Combined sales, calendar and selling-price information.
+- Developed features such as lag, rolling and calendar features.
+- Built a LightGBM-based demand forecasting system.
+- Applied MinT reconciliation to maintain consistency across hierarchy levels.
+- Implemented inventory optimization to calculate recommended order quantities and safety stock.
+- Developed an interactive Streamlit dashboard with five pages.
+
+## 3. Challenges I Solved
+
+During the project, I faced several challenges:
+
+- **Large Dataset Handling:** Processing millions of sales records required efficient data handling.
+- **Feature Engineering:** Creating meaningful features from historical sales data.
+- **Forecast Reconciliation:** Maintaining consistency between different hierarchy levels.
+- **Precision Issues:** Resolved floating-point precision issues during forecast validation.
+- **Dashboard Integration:** Connected forecasting and inventory outputs to the Streamlit dashboard.
+
+These challenges helped me improve my problem-solving and technical skills.
+
+## 4. My Individual Contribution
+
+I independently worked on the major stages of the project, including:
+- Dataset preparation and analysis.
+- Feature engineering and model development.
+- Forecast evaluation and MinT reconciliation.
+- Inventory optimization and validation.
+- Streamlit dashboard development and testing.
+- Project documentation and presentation preparation.
+
+## 5. Conclusion
+
+This project gave me practical experience in applying data science and machine learning techniques to a real-world retail problem. I improved my Python, data analysis, forecasting and problem-solving skills. It also helped me understand how machine learning predictions can be converted into useful business decisions.
+
+**Overall, DemandPulse was a valuable learning experience that strengthened my understanding of the complete data science project lifecycle.**

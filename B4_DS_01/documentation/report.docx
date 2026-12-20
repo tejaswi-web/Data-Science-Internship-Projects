@@ -1,0 +1,409 @@
+# DEMANDPULSE
+## Technical Documentation
+### Hierarchical Demand Forecasting and Inventory Replenishment Optimization Platform
+
+**Project Domain:** Data Science  
+**Technology Stack:** Python, Pandas, NumPy, LightGBM, Streamlit, Plotly, SciPy  
+**Dataset:** Walmart M5 Forecasting Dataset  
+**Development Environment:** Visual Studio Code, Python 3.10.11
+
+---
+
+# 1. Introduction
+
+DemandPulse is a hierarchical demand forecasting and inventory replenishment optimization platform developed to help businesses predict future product demand and make better inventory management decisions.
+
+Retail businesses often face challenges such as unpredictable customer demand, excess inventory, product shortages and increased storage costs. DemandPulse addresses these challenges by combining machine learning-based demand forecasting, hierarchical forecast reconciliation and inventory optimization.
+
+The platform uses historical Walmart sales data to generate demand forecasts at different hierarchical levels, including product, store, category, department, state and national levels.
+
+The system also calculates recommended inventory quantities using forecast demand, lead time, safety stock and service-level assumptions. An interactive Streamlit dashboard presents the forecasting and inventory results.
+
+# 2. Project Objectives
+
+The main objectives are:
+
+1. Analyze historical retail sales data to identify demand patterns.
+2. Develop forecasting models to predict future product demand.
+3. Generate forecasts at multiple hierarchical levels.
+4. Apply MinT reconciliation to maintain consistency between forecasts.
+5. Calculate safety stock and reorder quantities.
+6. Reduce potential stockouts and unnecessary inventory holding.
+7. Develop an interactive dashboard to present forecasting and inventory insights.
+
+# 3. System Architecture
+
+DemandPulse follows a modular data science architecture consisting of data input, preprocessing, feature engineering, forecasting, reconciliation, inventory optimization and dashboard visualization.
+
+## 3.1 Architecture Components
+
+**1. Data Input Layer**
+
+The system uses the Walmart M5 Forecasting Dataset, which contains historical sales, calendar information and product pricing information.
+
+**2. Data Preprocessing Layer**
+
+Data is inspected, cleaned, transformed and prepared for analysis. Missing values, duplicate records and data types are checked.
+
+**3. Feature Engineering Layer**
+
+Features are generated from historical sales and calendar information to capture demand patterns and seasonality.
+
+**4. Forecasting Layer**
+
+LightGBM models are used to generate demand forecasts at selected hierarchy levels.
+
+**5. Forecast Reconciliation Layer**
+
+MinT reconciliation is applied to improve consistency between forecasts across different hierarchy levels.
+
+**6. Inventory Optimization Layer**
+
+The system estimates safety stock, reorder quantities, expected shortages and inventory-related costs.
+
+**7. Visualization Layer**
+
+A Streamlit dashboard displays key metrics, forecast comparisons, hierarchical demand and inventory recommendations.
+
+## 3.2 System Architecture Diagram
+
+The following diagram represents the overall workflow:
+
+```text
+             M5 DATASET
+                  |
+                  v
+       DATA INGESTION & INSPECTION
+                  |
+                  v
+        DATA CLEANING & PREPARATION
+                  |
+                  v
+          FEATURE ENGINEERING
+                  |
+                  v
+        DEMAND FORECASTING
+             (LightGBM)
+                  |
+                  v
+       HIERARCHICAL FORECASTS
+                  |
+                  v
+        MinT RECONCILIATION
+                  |
+                  v
+       INVENTORY OPTIMIZATION
+       (Safety Stock & Reorder)
+                  |
+                  v
+        RESULTS & EVALUATION
+                  |
+                  v
+        STREAMLIT DASHBOARD
+                  |
+                  v
+        BUSINESS INSIGHTS
+```
+
+# 4. Dataset Description
+
+## 4.1 Dataset Overview
+
+DemandPulse uses the Walmart M5 Forecasting Dataset, a publicly available retail dataset used for demand forecasting research.
+
+The dataset contains historical daily sales information for Walmart products across multiple stores and states.
+
+The project uses three primary data sources:
+
+| Dataset | Description |
+|---|---|
+| sales_train_validation.csv | Historical product sales information |
+| calendar.csv | Daily calendar events, dates and special occasions |
+| sell_prices.csv | Product selling prices across stores and weeks |
+
+## 4.2 Dataset Statistics
+
+The processed dataset contains:
+
+- Total item-store-day records: 58,327,370
+- Number of products: 3,049
+- Number of stores: 10
+- Number of states: 3
+- Historical dates: 1,913
+- Bottom-level time series: 30,490
+- Hierarchical levels: 11
+- Total hierarchy nodes: 33,693
+
+## 4.3 Hierarchical Structure
+
+The dataset supports multiple levels of aggregation.
+
+The hierarchy includes:
+
+1. Total
+2. State
+3. Store
+4. Category
+5. Department
+6. State-Category
+7. Store-Category
+8. State-Department
+9. Store-Department
+10. Item
+11. Item-Store
+
+This structure allows demand to be analyzed at both detailed and aggregated levels.
+
+# 5. Data Processing Pipeline
+
+The data pipeline transforms raw retail data into structured information suitable for forecasting and inventory optimization.
+
+## 5.1 Data Inspection
+
+The initial step involves examining the input datasets to understand their dimensions, columns, data types and quality.
+
+## 5.2 Data Cleaning
+
+The following activities are performed:
+
+- Checking missing values.
+- Identifying duplicate records.
+- Checking negative sales values.
+- Converting data into appropriate formats.
+- Preparing the datasets for further analysis.
+
+## 5.3 Feature Engineering
+
+Relevant features are generated to help forecasting models identify demand patterns.
+
+Examples include:
+
+- Historical sales features.
+- Lag-based demand features.
+- Rolling statistical features.
+- Calendar-related features.
+- Product and store identifiers.
+- Price-related information.
+
+## 5.4 Hierarchical Aggregation
+
+Sales data is aggregated into different levels, such as state, store, category, department and product.
+
+This allows the system to generate forecasts at multiple levels of the retail hierarchy.
+
+# 6. Demand Forecasting
+
+## 6.1 Forecasting Model
+
+LightGBM is used as the primary machine learning forecasting approach.
+
+LightGBM is a gradient boosting framework that builds decision trees efficiently and can handle large structured datasets.
+
+## 6.2 Forecasting Process
+
+1. Prepare historical sales and engineered features.
+2. Train forecasting models.
+3. Generate predictions for the validation period.
+4. Evaluate model performance using forecasting metrics.
+5. Store the generated forecasts for further processing.
+
+## 6.3 Forecast Evaluation Metrics
+
+The project uses the following metrics:
+
+**Weighted Absolute Percentage Error (WAPE):**
+
+Measures total absolute forecasting error relative to total actual demand.
+
+**Root Mean Squared Error (RMSE):**
+
+Measures the square root of the average squared prediction error and gives greater weight to larger errors.
+
+These metrics help evaluate forecasting performance at different hierarchical levels.
+
+# 7. MinT Forecast Reconciliation
+
+## 7.1 Introduction
+
+Hierarchical forecasting can produce inconsistent predictions when forecasts are generated independently at different levels.
+
+For example, the total forecast for a state should equal the sum of its store forecasts.
+
+MinT (Minimum Trace) reconciliation is applied to improve forecast consistency across the hierarchy.
+
+## 7.2 Implementation
+
+The project uses a diagonal covariance approximation and a Woodbury-based computation approach for reconciliation.
+
+The reconciliation process:
+
+1. Takes forecasts generated at different hierarchical levels.
+2. Uses the hierarchy structure to establish aggregation relationships.
+3. Applies the MinT reconciliation method.
+4. Produces coherent forecasts.
+5. Validates consistency across hierarchy levels.
+
+## 7.3 Validation
+
+The reconciliation process was tested by comparing aggregated forecasts across hierarchy levels.
+
+The validation showed that the differences between related hierarchy totals were extremely small, approximately in the order of 10⁻¹⁰.
+
+This indicates that the reconciled forecasts satisfy the required hierarchical consistency checks within numerical precision.
+
+# 8. Inventory Optimization
+
+## 8.1 Introduction
+
+Inventory optimization converts demand forecasts into practical inventory replenishment recommendations.
+
+The objective is to maintain sufficient stock while reducing shortages and unnecessary inventory costs.
+
+## 8.2 Key Parameters
+
+The project uses the following assumptions:
+
+| Parameter | Value |
+|---|---:|
+| Average lead time | 7 days |
+| Lead time standard deviation | 2 days |
+| Target service level | 95% |
+| Available storage factor | 90% |
+| Placeholder store capacity | 100,000 units |
+
+These are modeling assumptions rather than actual supplier or warehouse operating data.
+
+## 8.3 Inventory Calculations
+
+The system estimates:
+
+- Forecast demand.
+- Safety stock.
+- Reorder quantity.
+- Upper-demand estimate.
+- Expected shortage.
+- Procurement cost.
+- Holding cost.
+
+The inventory recommendations are calculated using forecast demand, lead-time assumptions, service-level targets and available capacity.
+
+## 8.4 Optimization Results
+
+The project produced the following results:
+
+| Metric | Result |
+|---|---:|
+| Product-store combinations | 30,490 |
+| Forecast demand | 953,477 units |
+| Upper-demand estimate | 1,318,036 units |
+| Recommended order quantity | 883,293 units |
+| Procurement cost | 1,948,623.86 |
+| Projected shortage | 434,743 units |
+| Holding cost | 697.28 |
+| Baseline shortage | 463,580 units |
+| Optimized shortage | 434,743 units |
+| Stockout reduction | 6.22% |
+| Baseline fill rate | 64.83% |
+| Optimized fill rate | 67.02% |
+| Modeled cost savings | 143,641.76 |
+
+The results indicate an improvement in the modeled inventory scenario compared with the baseline.
+
+# 9. Streamlit Dashboard
+
+## 9.1 Overview
+
+The project includes an interactive dashboard developed using Streamlit and Plotly.
+
+It presents forecasting performance, demand patterns and inventory optimization insights in an accessible format.
+
+## 9.2 Dashboard Pages
+
+The dashboard contains five main pages:
+
+**1. Overview**
+
+Displays important project information and key performance indicators.
+
+**2. Model Performance**
+
+Presents forecasting evaluation metrics and model performance comparisons.
+
+**3. Demand Forecasting**
+
+Displays demand forecasts and historical demand patterns.
+
+**4. Hierarchical Forecasting**
+
+Presents forecasts across different hierarchical levels.
+
+**5. Inventory Optimization**
+
+Displays inventory recommendations, projected shortages and cost-related metrics.
+
+# 10. API and Integration Documentation
+
+The current implementation is a locally executed Streamlit application.
+
+It does not currently depend on a separately implemented REST API or external backend service.
+
+The dashboard reads project data and generated outputs through local Python data-processing functionality.
+
+The application can be launched using:
+
+```bash
+streamlit run dashboard/app.py
+```
+
+A future version could introduce REST API endpoints using FastAPI to provide forecast and inventory recommendations to external applications.
+
+# 11. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Pandas | Data manipulation |
+| NumPy | Numerical computation |
+| LightGBM | Machine learning forecasting |
+| SciPy | Scientific and numerical computation |
+| Streamlit | Interactive dashboard |
+| Plotly | Data visualization |
+| Matplotlib | Exploratory data visualization |
+| Seaborn | Statistical visualization |
+| VS Code | Development environment |
+| Git and GitHub | Version control and project hosting |
+
+# 12. Project Limitations
+
+The current implementation has certain limitations:
+
+1. Store capacity values are placeholder assumptions.
+2. Lead-time and service-level parameters are modeled assumptions.
+3. The inventory model uses a normal approximation and assumes demand and lead time are independent.
+4. Inventory allocation uses a heuristic approach rather than a fully implemented mathematical optimization solver.
+5. The inventory evaluation is a static simulation rather than a historical inventory backtest.
+6. MinT reconciliation uses a diagonal covariance approximation.
+7. Only selected upper hierarchy levels are independently modeled; other intermediate levels are generated through bottom-up aggregation.
+
+# 13. Future Improvements
+
+The platform can be enhanced through the following developments:
+
+- Integrating real-time sales and inventory data.
+- Incorporating actual supplier lead times and warehouse capacity.
+- Exploring advanced forecasting models such as Temporal Fusion Transformers.
+- Implementing mathematical inventory optimization using PuLP or SciPy.
+- Adding automated model retraining.
+- Developing REST API integration.
+- Deploying the dashboard to a cloud platform.
+- Adding automated monitoring for forecast accuracy and stockout risk.
+
+# 14. Conclusion
+
+DemandPulse demonstrates how machine learning, hierarchical forecasting and inventory optimization can be combined to support retail demand planning.
+
+The platform processes large-scale historical sales data, generates demand forecasts at multiple levels, applies MinT reconciliation to maintain hierarchical consistency and calculates inventory replenishment recommendations.
+
+The Streamlit dashboard makes the results easier to understand and supports data-driven decision-making.
+
+The project provides a foundation for developing more advanced retail forecasting and inventory management systems.

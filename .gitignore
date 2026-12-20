@@ -1,0 +1,70 @@
+# Python virtual environments
+myenv/
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter Notebook temporary files
+.ipynb_checkpoints/
+
+# Log and temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.vscode/
+
+# Git temporary files
+*.swp
+*.swo
+
+# Large raw datasets
+raw_data/
+data/raw/
+datasets/raw/
+
+# Temporary outputs
+temp/
+tmp/
+# Nested virtual environments
+**/myenv/
+**/venv/
+**/.venv/
+
+# Python cache
+**/__pycache__/
+*.pyc
+
+# CreditLens datasets and generated files
+B4-DS-02/data/*.csv
+B4-DS-02/data/*.parquet
+B4-DS-02/result/*.mp4
+
+# DemandPulse datasets and generated files
+B4_DS_01/data/*.csv
+B4_DS_01/data/*.parquet
+B4_DS_01/models/*.parquet
+B4_DS_01/outputs/*.parquet
+
+# Jupyter checkpoints
+**/.ipynb_checkpoints/
+
+# Temporary files
+*.log
+
+# Large dashboard recordings
+B4_DS_01/results/*.mp4

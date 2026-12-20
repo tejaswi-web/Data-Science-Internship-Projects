@@ -1,0 +1,48 @@
+
+# Virtual environment
+myenv/
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Large raw datasets
+data/sales_train_validation.csv
+data/sales_train_evaluation.csv
+data/calendar.csv
+data/sell_prices.csv
+
+# Temporary model training files
+models/*_training_data.parquet
+models/*_train.parquet
+models/*_validation.parquet
+
+# Temporary intermediate outputs
+outputs/historical_errors/
+
+# Keep the project configuration
+!data/store_capacity.csv
